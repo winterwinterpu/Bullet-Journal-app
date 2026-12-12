@@ -20,3 +20,1811 @@
       --accent-text: #ffffff;
       --border: #dfd6c7;
       --pattern-color: rgba(124, 92, 62, 0.14);
+      --font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --pattern-size: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-family);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body.pattern-dot, .print-page.pattern-dot {
+      background-image: radial-gradient(var(--pattern-color) 1.2px, transparent 1.2px);
+      background-size: var(--pattern-size) var(--pattern-size);
+    }
+
+    body.pattern-ruled, .print-page.pattern-ruled {
+      background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--pattern-color) calc(100% - 1px));
+      background-size: 100% 28px;
+    }
+
+    body.pattern-grid, .print-page.pattern-grid {
+      background-image:
+        linear-gradient(to right, var(--pattern-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--pattern-color) 1px, transparent 1px);
+      background-size: var(--pattern-size) var(--pattern-size);
+    }
+
+    body.pattern-paper, .print-page.pattern-paper {
+      background-image:
+        radial-gradient(var(--pattern-color) 0.8px, transparent 0.8px),
+        linear-gradient(180deg, rgba(255,255,255,0.25), rgba(0,0,0,0.03));
+      background-size: 14px 14px, 100% 100%;
+    }
+
+    body.pattern-blank, .print-page.pattern-blank {
+      background-image: none;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 12px 12px calc(136px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .topbar-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="month"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-size: 14px;
+    }
+
+    .log-item.flash {
+      outline: 2px solid var(--accent);
+      transition: outline 0.6s ease;
+    }
+
+    .log-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .sym-badge {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 16px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .habit-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .habit-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .habit-chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .quick-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(56px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+      z-index: 20;
+    }
+
+    .quick-dock-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .sym-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .sym-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .sym-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .composer-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+    }
+
+    .composer-row .btn-primary {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 8px 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(56px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: stretch;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .mi-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .mi-cols {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cover-preview {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      margin-top: 8px;
+    }
+
+    .cover-img-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .cover-img-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cover-blocks {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      padding: 14px;
+    }
+
+    /* 專屬列印／PDF 輸出容器（平常隱藏，列印時顯示） */
+    #printExportRoot {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A5 portrait;
+        margin: 12mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: var(--bg) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .app-shell, .quick-dock, .bottom-nav, .no-print, .modal-backdrop {
+        display: none !important;
+      }
+
+      #printExportRoot {
+        display: block !important;
+      }
+
+      .print-page {
+        background-color: var(--bg) !important;
+        color: var(--text) !important;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        margin-bottom: 14px;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .print-cover-page {
+        min-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+        padding: 0;
+        background: var(--surface) !important;
+      }
+
+      .print-section-header {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--accent);
+        border-bottom: 1.5px solid var(--border);
+        padding-bottom: 6px;
+        margin: 0 0 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .print-sub-block {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+
+      .print-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 4px 0;
+        border-bottom: 1px dashed var(--border);
+        font-size: 13px;
+      }
+
+      .print-item:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body class="pattern-dot">
+  <div class="app-shell" id="app"></div>
+  <div id="printExportRoot"></div>
+
+  <div class="quick-dock no-print" id="quickDock">
+    <div class="quick-dock-inner">
+      <div class="sym-bar" id="symBar"></div>
+      <div class="composer-row">
+        <input type="text" id="quickInput" placeholder="隨手記下一件事或念頭..." enterkeyhint="done" />
+        <button type="button" class="btn btn-primary" id="quickAddBtn">記下</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav no-print">
+    <button type="button" class="nav-btn" data-tab="daily" onclick="switchTab('daily')">
+      <span>日誌</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="mental" onclick="switchTab('mental')">
+      <span>心理盤點</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="collections" onclick="switchTab('collections')">
+      <span>誌與群組</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="pdf" onclick="switchTab('pdf')">
+      <span>封面/PDF</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <span>設定</span>
+    </button>
+  </nav>
+
+  <div class="modal-backdrop" id="migrateModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px;font-size:16px;">轉移心理盤點項目（＞）</h3>
+      <p id="migrateItemLabel" style="margin:0 0 10px;font-size:13px;color:var(--muted);"></p>
+
+      <label style="display:block;font-size:12px;margin-bottom:4px;">選擇目標位置</label>
+      <select id="migrateTargetType" onchange="onMigrateTypeChange()" style="margin-bottom:8px;">
+        <option value="future">未來誌（指定月份）</option>
+        <option value="monthly">當月月誌</option>
+        <option value="daily">日誌（指定日期）</option>
+        <option value="group">客製化群組／目標頁面</option>
+      </select>
+
+      <div id="migrateExtraInputs" style="margin-bottom:10px;"></div>
+
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" onclick="closeMigrateModal()">取消</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="confirmMigrate()">確認轉移</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "bujo_pro_v1_data";
+
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getMonthStr(dateStr) {
+      return (dateStr || getTodayStr()).slice(0, 7);
+    }
+
+    function getDefaultState() {
+      const today = getTodayStr();
+      const month = getMonthStr(today);
+      return {
+        activeTab: "daily",
+        selectedDate: today,
+        selectedMonth: month,
+        currentSymbol: "•",
+        dailyLogs: {
+          [today]: [
+            { id: "d1", sym: "•", text: "開啟子彈筆記，隨手記錄今日念頭", done: false, migratedTo: "" },
+            { id: "d2", sym: "—", text: "記住：先求有再求好，低摩擦最重要", done: false, migratedTo: "" }
+          ]
+        },
+        futureItems: [
+          { id: "f1", month: `${new Date().getFullYear()}-01`, date: "", sym: "•", text: "檢視一月未來誌與衝刺目標", done: false }
+        ],
+        monthlyItems: {
+          [month]: [
+            { id: "m1", day: "", sym: "•", text: "完成本月心理盤點與轉移", done: false, priority: true }
+          ]
+        },
+        mentalInventory: {
+          doing: [
+            { id: "mi1", text: "建立手機端子彈筆記習慣", dismissed: false, migratedTo: "" }
+          ],
+          should: [
+            { id: "mi2", text: "睡前減少無意識滑手機時間", dismissed: false, migratedTo: "" }
+          ],
+          want: [
+            { id: "mi3", text: "設計專屬筆記本封面並匯出 PDF", dismissed: false, migratedTo: "" }
+          ]
+        },
+        customGroups: {
+          "目標": [
+            { id: "g1", sym: "★", text: "用 2 週建立每天 3 分鐘快速記錄", done: false }
+          ]
+        },
+        habits: ["喝水", "閱讀", "早睡", "少滑手機"],
+        habitLogs: {
+          [today]: ["喝水"]
+        },
+        settings: {
+          defaultTab: "daily",
+          defaultSymbol: "•",
+          fontPreset: "sans",
+          googleFontUrl: "",
+          customFontCss: "",
+          theme: "warm",
+          pattern: "dot",
+          patternSize: 20
+        },
+        cover: {
+          imageData: "",
+          imageFit: "cover",
+          imageHeightPct: 45,
+          imagePosition: "center",
+          blocks: [
+            { id: "b1", label: "主標題", text: "我的子彈筆記", size: 24, bold: true },
+            { id: "b2", label: "副標題／期間", text: `${new Date().getFullYear()} 年誌`, size: 14, bold: false },
+            { id: "b3", label: "署名", text: "專注當下・有意識行動", size: 13, bold: false }
+          ]
+        },
+        pdfOptions: {
+          includeCover: true,
+          includeDaily: true,
+          dailyAll: true,
+          dailyFrom: today,
+          dailyTo: today,
+          includeHabitsInDaily: true,
+          includeMonthly: true,
+          includeFuture: true,
+          includeMental: true,
+          includeGroups: true
+        }
+      };
+    }
+
+    let state = loadState();
+    let migratingItemId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          mentalInventory: { ...def.mentalInventory, ...(parsed.mentalInventory || {}) },
+          customGroups: { ...def.customGroups, ...(parsed.customGroups || {}) },
+          settings: { ...def.settings, ...(parsed.settings || {}) },
+          cover: {
+            ...def.cover,
+            ...(parsed.cover || {}),
+            blocks: Array.isArray(parsed.cover?.blocks) ? parsed.cover.blocks : def.cover.blocks
+          },
+          pdfOptions: { ...def.pdfOptions, ...(parsed.pdfOptions || {}) }
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        alert("儲存空間已滿，建議先匯出 JSON 備份或縮小封面圖片尺寸。");
+      }
+    }
+
+    function applyAppearance() {
+      const themes = {
+        warm: { bg: "#f6f2ea", surface: "#fffdf9", surface2: "#efe9dc", text: "#2b2723", muted: "#766f66", accent: "#7c5c3e", border: "#dfd6c7", pat: "rgba(124, 92, 62, 0.15)" },
+        clean: { bg: "#f7f8fa", surface: "#ffffff", surface2: "#eef1f5", text: "#1f2328", muted: "#656d76", accent: "#2f5d50", border: "#d8dee4", pat: "rgba(47, 93, 80, 0.14)" },
+        sage: { bg: "#eef3ee", surface: "#fbfdfb", surface2: "#e1ebe1", text: "#223026", muted: "#5c6e62", accent: "#466b54", border: "#c7d6cb", pat: "rgba(70, 107, 84, 0.16)" },
+        night: { bg: "#17181a", surface: "#222428", surface2: "#2c2f34", text: "#eceae4", muted: "#9e9a90", accent: "#c79a6b", border: "#383c42", pat: "rgba(199, 154, 107, 0.14)" }
+      };
+      const t = themes[state.settings.theme] || themes.warm;
+      const root = document.documentElement;
+      root.style.setProperty("--bg", t.bg);
+      root.style.setProperty("--surface", t.surface);
+      root.style.setProperty("--surface-2", t.surface2);
+      root.style.setProperty("--text", t.text);
+      root.style.setProperty("--muted", t.muted);
+      root.style.setProperty("--accent", t.accent);
+      root.style.setProperty("--border", t.border);
+      root.style.setProperty("--pattern-color", t.pat);
+      root.style.setProperty("--pattern-size", `${state.settings.patternSize || 20}px`);
+
+      const fonts = {
+        sans: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
+        serif: '"Noto Serif TC", Georgia, serif',
+        rounded: '"UD Digi Kyokasho N-R", "Hiragino Maru Gothic ProN", "Noto Sans TC", sans-serif',
+        custom: '"UserCustomFont", "Noto Sans TC", sans-serif'
+      };
+      const chosenFont = fonts[state.settings.fontPreset] || fonts.sans;
+      root.style.setProperty("--font-family", chosenFont);
+
+      const gfLink = document.getElementById("custom-google-font");
+      if (state.settings.googleFontUrl) {
+        gfLink.href = state.settings.googleFontUrl;
+      }
+      document.getElementById("custom-font-style").textContent = state.settings.customFontCss || "";
+
+      document.body.className = `pattern-${state.settings.pattern || "dot"}`;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      render();
+    }
+
+    function getLinkedItemsForDate(dateStr) {
+      const linked = [];
+      (state.futureItems || []).forEach(item => {
+        if (item.date === dateStr) {
+          linked.push({ source: "未來誌", text: item.text, sym: item.sym || "○" });
+        }
+      });
+      const monthKey = getMonthStr(dateStr);
+      const dayNum = String(Number(dateStr.slice(8, 10)));
+      (state.monthlyItems[monthKey] || []).forEach(item => {
+        if (String(item.day || "").trim() === dayNum || String(item.day || "").trim() === dateStr.slice(8, 10)) {
+          linked.push({ source: "月誌", text: item.text, sym: item.sym || "○" });
+        }
+      });
+      return linked;
+    }
+
+    function addQuickEntry() {
+      const input = document.getElementById("quickInput");
+      const text = (input.value || "").trim();
+      if (!text) return;
+
+      const sym = state.currentSymbol || "•";
+      if (state.activeTab === "mental") {
+        state.mentalInventory.doing.push({
+          id: "mi_" + Date.now(),
+          text,
+          dismissed: false,
+          migratedTo: ""
+        });
+      } else {
+        const dKey = state.selectedDate || getTodayStr();
+        if (!state.dailyLogs[dKey]) state.dailyLogs[dKey] = [];
+        state.dailyLogs[dKey].push({
+          id: "d_" + Date.now(),
+          sym,
+          text,
+          done: false,
+          migratedTo: ""
+        });
+      }
+
+      input.value = "";
+      saveState();
+      render();
+
+      const lastEl = document.querySelector(".log-item:last-child");
+      if (lastEl) {
+        lastEl.classList.add("flash");
+        lastEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function renderSymbolBar() {
+      const symbols = [
+        { s: "•", label: "• 任務" },
+        { s: "○", label: "○ 事件" },
+        { s: "—", label: "— 註記" },
+        { s: "★", label: "★ 優先" },
+        { s: "X", label: "X 完成" },
+        { s: "＞", label: "＞ 轉移" }
+      ];
+      const bar = document.getElementById("symBar");
+      bar.innerHTML = symbols.map(item => `
+        <button type="button" class="sym-btn ${state.currentSymbol === item.s ? "active" : ""}"
+          onclick="state.currentSymbol='${item.s}'; saveState(); renderSymbolBar();">
+          ${item.label}
+        </button>
+      `).join("");
+    }
+
+    function renderDaily() {
+      const dateStr = state.selectedDate || getTodayStr();
+      const logs = state.dailyLogs[dateStr] || [];
+      const linked = getLinkedItemsForDate(dateStr);
+      const doneHabits = state.habitLogs[dateStr] || [];
+
+      return `
+        <div class="topbar">
+          <div>
+            <h1 class="topbar-title">日誌 Daily Log</h1>
+            <div class="topbar-sub">當日快速記錄與任務追蹤</div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm" onclick="changeDate(-1)">‹</button>
+            <input type="date" value="${dateStr}" style="width:auto;padding:5px 8px;font-size:13px;"
+              onchange="state.selectedDate=this.value || getTodayStr(); state.selectedMonth=getMonthStr(state.selectedDate); saveState(); render();" />
+            <button type="button" class="btn btn-sm" onclick="changeDate(1)">›</button>
+            <button type="button" class="btn btn-sm" onclick="state.selectedDate=getTodayStr(); saveState(); render();">今天</button>
+          </div>
+        </div>
+
+        ${linked.length ? `
+          <div class="card">
+            <div class="card-title"><span>跨頁日期連動（未來誌／月誌）</span><span>${linked.length} 項</span></div>
+            <div class="log-list">
+              ${linked.map(l => `
+                <div class="log-item">
+                  <div class="log-main">
+                    <span class="sym-badge">${l.sym}</span>
+                    <span>${escapeHtml(l.text)}</span>
+                  </div>
+                  <span style="font-size:11px;color:var(--muted);">${l.source}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="card">
+          <div class="card-title"><span>習慣追蹤</span><span>${doneHabits.length}/${state.habits.length}</span></div>
+          <div class="habit-grid">
+            ${state.habits.map(h => {
+              const active = doneHabits.includes(h);
+              return `<button type="button" class="habit-chip ${active ? "active" : ""}" onclick="toggleHabit('${dateStr}', '${escapeAttr(h)}')">${active ? "✓ " : ""}${escapeHtml(h)}</button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>今日記錄</span><span>${logs.length} 筆</span></div>
+          <div class="log-list">
+            ${logs.length ? logs.map((item, idx) => `
+              <div class="log-item">
+                <div class="log-main">
+                  <span class="sym-badge" onclick="cycleDailySym('${dateStr}', ${idx})">${escapeHtml(item.sym)}</span>
+                  <span class="${item.done ? "done-text" : ""}" onclick="toggleDailyDone('${dateStr}', ${idx})">${escapeHtml(item.text)}</span>
+                </div>
+                <div class="row">
+                  <button type="button" class="btn btn-sm" title="轉移至明日" onclick="shiftToTomorrow('${dateStr}', ${idx})">＞明</button>
+                  <button type="button" class="btn btn-sm" onclick="deleteDailyItem('${dateStr}', ${idx})">刪</button>
+                </div>
+              </div>
+            `).join("") : `<div style="font-size:13px;color:var(--muted);">今天還沒有記錄，使用下方輸入框直接寫下。</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function changeDate(deltaDays) {
+      const base = new Date((state.selectedDate || getTodayStr()) + "T00:00:00");
+      base.setDate(base.getDate() + deltaDays);
+      const y = base.getFullYear();
+      const m = String(base.getMonth() + 1).padStart(2, "0");
+      const d = String(base.getDate()).padStart(2, "0");
+      state.selectedDate = `${y}-${m}-${d}`;
+      state.selectedMonth = `${y}-${m}`;
+      saveState();
+      render();
+    }
+
+    function toggleHabit(dateStr, habit) {
+      if (!state.habitLogs[dateStr]) state.habitLogs[dateStr] = [];
+      const arr = state.habitLogs[dateStr];
+      const i = arr.indexOf(habit);
+      if (i >= 0) arr.splice(i, 1);
+      else arr.push(habit);
+      saveState();
+      render();
+    }
+
+    function cycleDailySym(dateStr, idx) {
+      const order = ["•", "○", "—", "★", "X", "＞"];
+      const item = state.dailyLogs[dateStr][idx];
+      const next = order[(order.indexOf(item.sym) + 1) % order.length];
+      item.sym = next;
+      item.done = next === "X";
+      saveState();
+      render();
+    }
+
+    function toggleDailyDone(dateStr, idx) {
+      const item = state.dailyLogs[dateStr][idx];
+      item.done = !item.done;
+      item.sym = item.done ? "X" : "•";
+      saveState();
+      render();
+    }
+
+    function shiftToTomorrow(dateStr, idx) {
+      const item = state.dailyLogs[dateStr][idx];
+      item.sym = "＞";
+      item.done = false;
+      const base = new Date(dateStr + "T00:00:00");
+      base.setDate(base.getDate() + 1);
+      const tmr = `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, "0")}-${String(base.getDate()).padStart(2, "0")}`;
+      if (!state.dailyLogs[tmr]) state.dailyLogs[tmr] = [];
+      state.dailyLogs[tmr].push({
+        id: "d_" + Date.now(),
+        sym: "•",
+        text: item.text,
+        done: false,
+        migratedTo: ""
+      });
+      saveState();
+      render();
+    }
+
+    function deleteDailyItem(dateStr, idx) {
+      state.dailyLogs[dateStr].splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    function renderMentalInventory() {
+      const cols = [
+        { key: "doing", title: "第一欄：正在做" },
+        { key: "should", title: "第二欄：應該做" },
+        { key: "want", title: "第三欄：想要做" }
+      ];
+
+      return `
+        <div class="topbar">
+          <div>
+            <h1 class="topbar-title">心理盤點清單</h1>
+            <div class="topbar-sub">檢視：重要嗎？非做不可嗎？（不做會怎樣？）→ 刪除或轉移（＞）</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>新增盤點項目</span></div>
+          <div class="row">
+            <select id="miColSelect" style="width:auto;max-width:130px;">
+              <option value="doing">正在做</option>
+              <option value="should">應該做</option>
+              <option value="want">想要做</option>
+            </select>
+            <input type="text" id="miNewInput" placeholder="簡短寫下腦中的任務或念頭..." style="flex:1;min-width:140px;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="addMentalItem()">加入</button>
+          </div>
+        </div>
+
+        <div class="mi-cols">
+          ${cols.map(col => {
+            const list = state.mentalInventory[col.key] || [];
+            return `
+              <div class="card">
+                <div class="card-title"><span>${col.title}</span><span>${list.length}</span></div>
+                <div class="log-list">
+                  ${list.map(item => `
+                    <div class="log-item" style="flex-direction:column;gap:6px;">
+                      <div class="${item.dismissed ? "done-text" : ""}" style="font-size:13px;">
+                        ${escapeHtml(item.text)}
+                        ${item.migratedTo ? `<div style="font-size:11px;color:var(--accent);">＞ 已轉移至：${escapeHtml(item.migratedTo)}</div>` : ""}
+                      </div>
+                      <div class="row">
+                        <button type="button" class="btn btn-sm btn-primary" onclick="openMigrateModal('${col.key}', '${item.id}')">轉移 ＞</button>
+                        <button type="button" class="btn btn-sm" onclick="toggleDismissMental('${col.key}', '${item.id}')">${item.dismissed ? "復原" : "無關/劃掉"}</button>
+                        <button type="button" class="btn btn-sm" onclick="deleteMentalItem('${col.key}', '${item.id}')">刪除</button>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function addMentalItem() {
+      const col = document.getElementById("miColSelect").value;
+      const input = document.getElementById("miNewInput");
+      const text = (input.value || "").trim();
+      if (!text) return;
+      state.mentalInventory[col].push({
+        id: "mi_" + Date.now(),
+        text,
+        dismissed: false,
+        migratedTo: ""
+      });
+      input.value = "";
+      saveState();
+      render();
+    }
+
+    function toggleDismissMental(col, id) {
+      const target = (state.mentalInventory[col] || []).find(x => x.id === id);
+      if (!target) return;
+      target.dismissed = !target.dismissed;
+      saveState();
+      render();
+    }
+
+    function deleteMentalItem(col, id) {
+      state.mentalInventory[col] = (state.mentalInventory[col] || []).filter(x => x.id !== id);
+      saveState();
+      render();
+    }
+
+    function openMigrateModal(col, id) {
+      const item = (state.mentalInventory[col] || []).find(x => x.id === id);
+      if (!item) return;
+      migratingItemId = { col, id, text: item.text };
+      document.getElementById("migrateItemLabel").textContent = `項目：「${item.text}」`;
+      document.getElementById("migrateTargetType").value = "future";
+      onMigrateTypeChange();
+      document.getElementById("migrateModal").classList.add("open");
+    }
+
+    function closeMigrateModal() {
+      migratingItemId = null;
+      document.getElementById("migrateModal").classList.remove("open");
+    }
+
+    function onMigrateTypeChange() {
+      const type = document.getElementById("migrateTargetType").value;
+      const box = document.getElementById("migrateExtraInputs");
+      const monthDefault = state.selectedMonth || getMonthStr(getTodayStr());
+      const dateDefault = state.selectedDate || getTodayStr();
+      const groupNames = Object.keys(state.customGroups || {});
+
+      if (type === "future") {
+        box.innerHTML = `
+          <label style="display:block;font-size:12px;margin-bottom:4px;">未來誌月份</label>
+          <input type="month" id="migFutureMonth" value="${monthDefault}" style="margin-bottom:6px;" />
+          <label style="display:block;font-size:12px;margin-bottom:4px;">指定日期（選填，填寫後會自動帶入當日日誌）</label>
+          <input type="date" id="migFutureDate" />
+        `;
+      } else if (type === "monthly") {
+        box.innerHTML = `
+          <label style="display:block;font-size:12px;margin-bottom:4px;">月誌月份</label>
+          <input type="month" id="migMonthVal" value="${monthDefault}" style="margin-bottom:6px;" />
+          <label style="display:block;font-size:12px;margin-bottom:4px;">指定日期（選填，填寫後會自動帶入當日日誌）</label>
+          <input type="date" id="migMonthDate" />
+        `;
+      } else if (type === "daily") {
+        box.innerHTML = `
+          <label style="display:block;font-size:12px;margin-bottom:4px;">轉移至哪一天的日誌</label>
+          <input type="date" id="migDailyDate" value="${dateDefault}" />
+        `;
+      } else {
+        box.innerHTML = `
+          <label style="display:block;font-size:12px;margin-bottom:4px;">選擇既有群組</label>
+          <select id="migGroupSelect" style="margin-bottom:6px;">
+            ${groupNames.map(g => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join("")}
+            <option value="__new__">＋ 建立新客製化群組／目標頁</option>
+          </select>
+          <input type="text" id="migNewGroupName" placeholder="輸入新群組名稱（例如：目標、五四三二一、衝刺目標）" />
+        `;
+      }
+    }
+
+    function confirmMigrate() {
+      if (!migratingItemId) return;
+      const { col, id, text } = migratingItemId;
+      const item = (state.mentalInventory[col] || []).find(x => x.id === id);
+      if (!item) return;
+
+      const type = document.getElementById("migrateTargetType").value;
+      let destLabel = "";
+
+      if (type === "future") {
+        const m = document.getElementById("migFutureMonth").value || getMonthStr(getTodayStr());
+        const d = document.getElementById("migFutureDate").value || "";
+        state.futureItems.push({ id: "f_" + Date.now(), month: m, date: d, sym: "•", text, done: false });
+        destLabel = `未來誌 (${m}${d ? " / " + d : ""})`;
+      } else if (type === "monthly") {
+        const m = document.getElementById("migMonthVal").value || getMonthStr(getTodayStr());
+        const d = document.getElementById("migMonthDate").value || "";
+        if (!state.monthlyItems[m]) state.monthlyItems[m] = [];
+        const dayPart = d ? String(Number(d.slice(8, 10))) : "";
+        state.monthlyItems[m].push({ id: "m_" + Date.now(), day: dayPart, sym: "•", text, done: false, priority: false });
+        destLabel = `月誌 (${m}${dayPart ? " / " + dayPart + "日" : ""})`;
+      } else if (type === "daily") {
+        const d = document.getElementById("migDailyDate").value || getTodayStr();
+        if (!state.dailyLogs[d]) state.dailyLogs[d] = [];
+        state.dailyLogs[d].push({ id: "d_" + Date.now(), sym: "•", text, done: false, migratedTo: "" });
+        destLabel = `日誌 (${d})`;
+      } else {
+        const sel = document.getElementById("migGroupSelect").value;
+        const customName = (document.getElementById("migNewGroupName").value || "").trim();
+        const groupName = sel === "__new__" || customName ? (customName || "新群組") : sel;
+        if (!state.customGroups[groupName]) state.customGroups[groupName] = [];
+        state.customGroups[groupName].push({ id: "g_" + Date.now(), sym: "•", text, done: false });
+        destLabel = `群組：${groupName}`;
+      }
+
+      item.migratedTo = destLabel;
+      saveState();
+      closeMigrateModal();
+      render();
+    }
+
+    function renderCollections() {
+      const mKey = state.selectedMonth || getMonthStr(getTodayStr());
+      const mItems = state.monthlyItems[mKey] || [];
+      const groupNames = Object.keys(state.customGroups || {});
+
+      return `
+        <div class="topbar">
+          <div>
+            <h1 class="topbar-title">未來誌、月誌與客製化群組</h1>
+            <div class="topbar-sub">填寫日期後，對應日期的「日誌」會自動帶入事件</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>未來誌（Future Log）</span><span>${state.futureItems.length}</span></div>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="month" id="futMonth" value="${mKey}" style="width:auto;" />
+            <input type="date" id="futDate" style="width:auto;" title="連動日誌日期" />
+            <input type="text" id="futText" placeholder="未來任務或事件..." style="flex:1;min-width:140px;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="addFutureItem()">新增</button>
+          </div>
+          <div class="log-list">
+            ${state.futureItems.map((f, i) => `
+              <div class="log-item">
+                <div class="log-main">
+                  <span class="sym-badge">${f.sym}</span>
+                  <span><strong>[${escapeHtml(f.month)}]</strong> ${f.date ? `(${escapeHtml(f.date)}) ` : ""}${escapeHtml(f.text)}</span>
+                </div>
+                <button type="button" class="btn btn-sm" onclick="state.futureItems.splice(${i},1); saveState(); render();">刪</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>月誌（Monthly Log）</span>
+            <input type="month" value="${mKey}" style="width:auto;padding:3px 6px;font-size:12px;"
+              onchange="state.selectedMonth=this.value || getMonthStr(getTodayStr()); saveState(); render();" />
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="number" id="monDay" min="1" max="31" placeholder="日(1-31)" style="width:82px;border:1px solid var(--border);border-radius:8px;padding:7px 8px;background:var(--surface);color:var(--text);" />
+            <input type="text" id="monText" placeholder="本月任務或里程碑..." style="flex:1;min-width:140px;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="addMonthlyItem('${mKey}')">新增</button>
+          </div>
+          <div class="log-list">
+            ${mItems.map((m, i) => `
+              <div class="log-item">
+                <div class="log-main">
+                  <span class="sym-badge">${m.day ? m.day + "日" : "•"}</span>
+                  <span>${escapeHtml(m.text)}</span>
+                </div>
+                <button type="button" class="btn btn-sm" onclick="state.monthlyItems['${mKey}'].splice(${i},1); saveState(); render();">刪</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>客製化群組（目標／專案／五四三二一）</span></div>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="text" id="newGroupTitle" placeholder="新群組名稱（如：目標、衝刺目標）" style="flex:1;min-width:160px;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="createCustomGroup()">建立群組</button>
+          </div>
+          ${groupNames.map(gName => {
+            const gList = state.customGroups[gName] || [];
+            const safeId = encodeURIComponent(gName);
+            return `
+              <div style="border-top:1px solid var(--border);padding-top:8px;margin-top:8px;">
+                <div class="card-title">
+                  <span>${escapeHtml(gName)}</span>
+                  <button type="button" class="btn btn-sm" onclick="deleteCustomGroup('${escapeAttr(gName)}')">刪除群組</button>
+                </div>
+                <div class="row" style="margin-bottom:6px;">
+                  <input type="text" id="grpInput_${safeId}" placeholder="在「${escapeAttr(gName)}」新增項目..." style="flex:1;min-width:140px;" />
+                  <button type="button" class="btn btn-sm" onclick="addGroupItem('${escapeAttr(gName)}', '${safeId}')">加入</button>
+                </div>
+                <div class="log-list">
+                  ${gList.map((it, idx) => `
+                    <div class="log-item">
+                      <div class="log-main">
+                        <span class="sym-badge" onclick="toggleGroupStar('${escapeAttr(gName)}', ${idx})">${it.sym}</span>
+                        <span>${escapeHtml(it.text)}</span>
+                      </div>
+                      <button type="button" class="btn btn-sm" onclick="state.customGroups['${escapeAttr(gName)}'].splice(${idx},1); saveState(); render();">刪</button>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function addFutureItem() {
+      const m = document.getElementById("futMonth").value || getMonthStr(getTodayStr());
+      const d = document.getElementById("futDate").value || "";
+      const text = (document.getElementById("futText").value || "").trim();
+      if (!text) return;
+      state.futureItems.push({ id: "f_" + Date.now(), month: m, date: d, sym: "•", text, done: false });
+      document.getElementById("futText").value = "";
+      saveState();
+      render();
+    }
+
+    function addMonthlyItem(mKey) {
+      const day = (document.getElementById("monDay").value || "").trim();
+      const text = (document.getElementById("monText").value || "").trim();
+      if (!text) return;
+      if (!state.monthlyItems[mKey]) state.monthlyItems[mKey] = [];
+      state.monthlyItems[mKey].push({ id: "m_" + Date.now(), day, sym: "•", text, done: false, priority: false });
+      document.getElementById("monText").value = "";
+      saveState();
+      render();
+    }
+
+    function createCustomGroup() {
+      const input = document.getElementById("newGroupTitle");
+      const name = (input.value || "").trim();
+      if (!name) return;
+      if (!state.customGroups[name]) state.customGroups[name] = [];
+      input.value = "";
+      saveState();
+      render();
+    }
+
+    function deleteCustomGroup(name) {
+      delete state.customGroups[name];
+      saveState();
+      render();
+    }
+
+    function addGroupItem(gName, safeId) {
+      const input = document.getElementById("grpInput_" + safeId);
+      const text = (input.value || "").trim();
+      if (!text) return;
+      if (!state.customGroups[gName]) state.customGroups[gName] = [];
+      state.customGroups[gName].push({ id: "g_" + Date.now(), sym: "•", text, done: false });
+      input.value = "";
+      saveState();
+      render();
+    }
+
+    function toggleGroupStar(gName, idx) {
+      const item = state.customGroups[gName][idx];
+      item.sym = item.sym === "★" ? "•" : "★";
+      saveState();
+      render();
+    }
+
+    function buildPrintPagesHtml() {
+      const p = state.pdfOptions;
+      const c = state.cover;
+      const patClass = `pattern-${state.settings.pattern || "dot"}`;
+      const pages = [];
+
+      // 1. 封面頁
+      if (p.includeCover) {
+        const imgStyle = c.imageFit === "contain"
+          ? `object-fit:contain;max-height:${Math.max(140, Math.round(520 * (c.imageHeightPct / 100)))}px;object-position:${c.imagePosition};`
+          : `object-fit:cover;height:${Math.max(140, Math.round(520 * (c.imageHeightPct / 100)))}px;object-position:${c.imagePosition};`;
+
+        pages.push(`
+          <div class="print-page print-cover-page">
+            ${c.imageData ? `<div class="cover-img-wrap"><img src="${c.imageData}" alt="封面圖片" style="${imgStyle}" /></div>` : ""}
+            ${c.blocks.length ? `
+              <div class="cover-blocks" style="padding:22px;">
+                ${c.blocks.map(b => `
+                  <div style="font-size:${(b.size || 15) + 2}px;font-weight:${b.bold ? "700" : "400"};">${escapeHtml(b.text)}</div>
+                `).join("")}
+              </div>
+            ` : (!c.imageData ? `<div style="padding:24px;text-align:center;color:var(--muted);">（未設定封面文字與圖片）</div>` : "")}
+          </div>
+        `);
+      }
+
+      // 2. 未來誌
+      if (p.includeFuture && (state.futureItems || []).length) {
+        pages.push(`
+          <div class="print-page ${patClass}">
+            <div class="print-section-header">
+              <span>未來誌 Future Log</span>
+              <span style="font-size:12px;color:var(--muted);">${state.futureItems.length} 項</span>
+            </div>
+            <div class="print-sub-block">
+              ${state.futureItems.map(f => `
+                <div class="print-item">
+                  <span class="sym-badge">${escapeHtml(f.sym || "•")}</span>
+                  <span><strong>[${escapeHtml(f.month)}]</strong> ${f.date ? `(${escapeHtml(f.date)}) ` : ""}${escapeHtml(f.text)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `);
+      }
+
+      // 3. 月誌
+      if (p.includeMonthly) {
+        const months = Object.keys(state.monthlyItems || {}).sort();
+        const nonEmptyMonths = months.filter(m => (state.monthlyItems[m] || []).length > 0);
+        if (nonEmptyMonths.length) {
+          pages.push(`
+            <div class="print-page ${patClass}">
+              <div class="print-section-header">
+                <span>月誌 Monthly Log</span>
+                <span style="font-size:12px;color:var(--muted);">${nonEmptyMonths.length} 個月份</span>
+              </div>
+              ${nonEmptyMonths.map(m => `
+                <div class="print-sub-block">
+                  <div style="font-weight:700;font-size:14px;margin-bottom:6px;color:var(--accent);">${escapeHtml(m)}</div>
+                  ${state.monthlyItems[m].map(it => `
+                    <div class="print-item">
+                      <span class="sym-badge">${it.day ? escapeHtml(it.day) + "日" : escapeHtml(it.sym || "•")}</span>
+                      <span>${escapeHtml(it.text)}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              `).join("")}
+            </div>
+          `);
+        }
+      }
+
+      // 4. 心理盤點清單
+      if (p.includeMental) {
+        const cols = [
+          { key: "doing", title: "第一欄：正在做" },
+          { key: "should", title: "第二欄：應該做" },
+          { key: "want", title: "第三欄：想要做" }
+        ];
+        pages.push(`
+          <div class="print-page ${patClass}">
+            <div class="print-section-header">
+              <span>心理盤點清單 Mental Inventory</span>
+            </div>
+            ${cols.map(col => {
+              const list = state.mentalInventory[col.key] || [];
+              return `
+                <div class="print-sub-block">
+                  <div style="font-weight:700;font-size:13px;margin-bottom:6px;color:var(--accent);">${col.title}（${list.length}）</div>
+                  ${list.length ? list.map(it => `
+                    <div class="print-item">
+                      <span class="sym-badge">${it.migratedTo ? "＞" : "•"}</span>
+                      <span class="${it.dismissed ? "done-text" : ""}">
+                        ${escapeHtml(it.text)}
+                        ${it.migratedTo ? `<span style="font-size:11px;color:var(--accent);">（轉移至：${escapeHtml(it.migratedTo)}）</span>` : ""}
+                      </span>
+                    </div>
+                  `).join("") : `<div style="font-size:12px;color:var(--muted);">無項目</div>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `);
+      }
+
+      // 5. 客製化群組
+      if (p.includeGroups) {
+        const gNames = Object.keys(state.customGroups || {});
+        if (gNames.length) {
+          pages.push(`
+            <div class="print-page ${patClass}">
+              <div class="print-section-header">
+                <span>客製化群組與目標 Collections</span>
+              </div>
+              ${gNames.map(gName => {
+                const list = state.customGroups[gName] || [];
+                return `
+                  <div class="print-sub-block">
+                    <div style="font-weight:700;font-size:14px;margin-bottom:6px;color:var(--accent);">${escapeHtml(gName)}</div>
+                    ${list.length ? list.map(it => `
+                      <div class="print-item">
+                        <span class="sym-badge">${escapeHtml(it.sym || "•")}</span>
+                        <span>${escapeHtml(it.text)}</span>
+                      </div>
+                    `).join("") : `<div style="font-size:12px;color:var(--muted);">無項目</div>`}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `);
+        }
+      }
+
+      // 6. 日誌（Daily Log）
+      if (p.includeDaily) {
+        const allDates = new Set([
+          ...Object.keys(state.dailyLogs || {}),
+          ...(p.includeHabitsInDaily ? Object.keys(state.habitLogs || {}) : [])
+        ]);
+        const sortedDates = Array.from(allDates).sort().filter(d => {
+          if (p.dailyAll) return true;
+          if (p.dailyFrom && d < p.dailyFrom) return false;
+          if (p.dailyTo && d > p.dailyTo) return false;
+          return true;
+        });
+
+        const nonEmptyDates = sortedDates.filter(d => {
+          const hasLogs = (state.dailyLogs[d] || []).length > 0;
+          const hasHabits = p.includeHabitsInDaily && (state.habitLogs[d] || []).length > 0;
+          const hasLinked = getLinkedItemsForDate(d).length > 0;
+          return hasLogs || hasHabits || hasLinked;
+        });
+
+        if (nonEmptyDates.length) {
+          pages.push(`
+            <div class="print-page ${patClass}">
+              <div class="print-section-header">
+                <span>日誌記錄 Daily Log</span>
+                <span style="font-size:12px;color:var(--muted);">共 ${nonEmptyDates.length} 天</span>
+              </div>
+              ${nonEmptyDates.map(d => {
+                const logs = state.dailyLogs[d] || [];
+                const habitsDone = p.includeHabitsInDaily ? (state.habitLogs[d] || []) : [];
+                const linked = getLinkedItemsForDate(d);
+                return `
+                  <div class="print-sub-block">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                      <strong style="font-size:14px;color:var(--accent);">${escapeHtml(d)}</strong>
+                      ${habitsDone.length ? `<span style="font-size:11px;color:var(--muted);">習慣：${habitsDone.map(h => "✓" + escapeHtml(h)).join(" ")}</span>` : ""}
+                    </div>
+                    ${linked.map(l => `
+                      <div class="print-item">
+                        <span class="sym-badge">${escapeHtml(l.sym)}</span>
+                        <span>${escapeHtml(l.text)} <span style="font-size:11px;color:var(--muted);">[${escapeHtml(l.source)}]</span></span>
+                      </div>
+                    `).join("")}
+                    ${logs.map(it => `
+                      <div class="print-item">
+                        <span class="sym-badge">${escapeHtml(it.sym || "•")}</span>
+                        <span class="${it.done ? "done-text" : ""}">${escapeHtml(it.text)}</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `);
+        }
+      }
+
+      if (!pages.length) {
+        pages.push(`
+          <div class="print-page ${patClass}">
+            <div style="padding:24px;text-align:center;color:var(--muted);">尚未勾選任何輸出內容，或所選區間內沒有記錄。</div>
+          </div>
+        `);
+      }
+
+      return pages.join("");
+    }
+
+    function triggerPdfExport() {
+      const root = document.getElementById("printExportRoot");
+      root.innerHTML = buildPrintPagesHtml();
+      setTimeout(() => {
+        window.print();
+      }, 80);
+    }
+
+    function renderPdfCover() {
+      const c = state.cover;
+      const p = state.pdfOptions;
+      const imgStyle = c.imageFit === "contain"
+        ? `object-fit:contain;max-height:${Math.max(120, Math.round(420 * (c.imageHeightPct / 100)))}px;object-position:${c.imagePosition};`
+        : `object-fit:cover;height:${Math.max(120, Math.round(420 * (c.imageHeightPct / 100)))}px;object-position:${c.imagePosition};`;
+
+      return `
+        <div class="topbar">
+          <div>
+            <h1 class="topbar-title">封面設計與 PDF 輸出</h1>
+            <div class="topbar-sub">勾選要輸出的筆記內容，並自訂封面圖與文字</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm no-print" onclick="triggerPdfExport()">匯出／存成 PDF</button>
+        </div>
+
+        <div class="card no-print">
+          <div class="card-title"><span>選擇要輸出到 PDF 的內容</span></div>
+          <label class="check-row">
+            <input type="checkbox" ${p.includeCover ? "checked" : ""} onchange="state.pdfOptions.includeCover=this.checked; saveState();" />
+            <span>包含自訂封面頁（第 1 頁）</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" ${p.includeDaily ? "checked" : ""} onchange="state.pdfOptions.includeDaily=this.checked; saveState(); render();" />
+            <span>包含日誌（Daily Log）</span>
+          </label>
+          ${p.includeDaily ? `
+            <div style="padding-left:24px;margin-bottom:6px;">
+              <label class="check-row" style="font-size:13px;">
+                <input type="checkbox" ${p.dailyAll ? "checked" : ""} onchange="state.pdfOptions.dailyAll=this.checked; saveState(); render();" />
+                <span>輸出全部有記錄的日期</span>
+              </label>
+              ${!p.dailyAll ? `
+                <div class="row" style="margin:4px 0 6px;">
+                  <input type="date" value="${p.dailyFrom || getTodayStr()}" style="width:auto;padding:4px 8px;font-size:12px;"
+                    onchange="state.pdfOptions.dailyFrom=this.value; saveState();" />
+                  <span style="font-size:12px;">至</span>
+                  <input type="date" value="${p.dailyTo || getTodayStr()}" style="width:auto;padding:4px 8px;font-size:12px;"
+                    onchange="state.pdfOptions.dailyTo=this.value; saveState();" />
+                </div>
+              ` : ""}
+              <label class="check-row" style="font-size:13px;">
+                <input type="checkbox" ${p.includeHabitsInDaily ? "checked" : ""} onchange="state.pdfOptions.includeHabitsInDaily=this.checked; saveState();" />
+                <span>日誌旁顯示當日完成的習慣打卡</span>
+              </label>
+            </div>
+          ` : ""}
+          <label class="check-row">
+            <input type="checkbox" ${p.includeMonthly ? "checked" : ""} onchange="state.pdfOptions.includeMonthly=this.checked; saveState();" />
+            <span>包含月誌（Monthly Log）</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" ${p.includeFuture ? "checked" : ""} onchange="state.pdfOptions.includeFuture=this.checked; saveState();" />
+            <span>包含未來誌（Future Log）</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" ${p.includeMental ? "checked" : ""} onchange="state.pdfOptions.includeMental=this.checked; saveState();" />
+            <span>包含心理盤點清單（正在做／應該做／想要做）</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" ${p.includeGroups ? "checked" : ""} onchange="state.pdfOptions.includeGroups=this.checked; saveState();" />
+            <span>包含客製化群組（目標／專案等）</span>
+          </label>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">
+            iPhone 提示：點擊「匯出／存成 PDF」出現列印視窗後，用<strong>兩指在預覽頁面上向外放大</strong>，即可按右上角分享鈕存成 PDF 檔案。
+          </div>
+        </div>
+
+        <div class="card no-print">
+          <div class="card-title"><span>封面圖片設定</span></div>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="file" id="coverImgFile" accept="image/*" onchange="handleCoverImage(event)" style="flex:1;font-size:12px;" />
+            ${c.imageData ? `<button type="button" class="btn btn-sm" onclick="state.cover.imageData=''; saveState(); render();">移除圖片</button>` : ""}
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <label style="font-size:12px;">顯示方式：</label>
+            <select style="width:auto;" onchange="state.cover.imageFit=this.value; saveState(); render();">
+              <option value="cover" ${c.imageFit === "cover" ? "selected" : ""}>滿版填滿（Cover 裁切）</option>
+              <option value="contain" ${c.imageFit === "contain" ? "selected" : ""}>完整顯示不裁切（Contain）</option>
+            </select>
+            <label style="font-size:12px;">對齊：</label>
+            <select style="width:auto;" onchange="state.cover.imagePosition=this.value; saveState(); render();">
+              <option value="center" ${c.imagePosition === "center" ? "selected" : ""}>置中</option>
+              <option value="top" ${c.imagePosition === "top" ? "selected" : ""}>靠上</option>
+              <option value="bottom" ${c.imagePosition === "bottom" ? "selected" : ""}>靠下</option>
+            </select>
+          </div>
+          <div class="row">
+            <label style="font-size:12px;">圖片佔比：${c.imageHeightPct}%</label>
+            <input type="range" min="25" max="100" value="${c.imageHeightPct}" style="flex:1;"
+              oninput="state.cover.imageHeightPct=Number(this.value); saveState(); render();" />
+          </div>
+        </div>
+
+        <div class="card no-print">
+          <div class="card-title">
+            <span>封面文字方塊（可自由刪減）</span>
+            <button type="button" class="btn btn-sm" onclick="addCoverBlock()">＋ 新增方塊</button>
+          </div>
+          <div class="log-list">
+            ${c.blocks.map((b, i) => `
+              <div class="log-item" style="flex-direction:column;gap:6px;">
+                <div class="row" style="justify-content:space-between;">
+                  <input type="text" value="${escapeAttr(b.label)}" placeholder="方塊標籤" style="width:110px;padding:4px 8px;font-size:12px;"
+                    onchange="state.cover.blocks[${i}].label=this.value; saveState(); render();" />
+                  <div class="row">
+                    <button type="button" class="btn btn-sm" onclick="state.cover.blocks[${i}].bold=!state.cover.blocks[${i}].bold; saveState(); render();">粗體</button>
+                    <button type="button" class="btn btn-sm" onclick="state.cover.blocks.splice(${i},1); saveState(); render();">刪除方塊</button>
+                  </div>
+                </div>
+                <input type="text" value="${escapeAttr(b.text)}" placeholder="輸入封面文字（若圖片已含文字可刪除方塊）"
+                  oninput="state.cover.blocks[${i}].text=this.value; saveState();" />
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="cover-preview no-print">
+          <div style="font-size:11px;color:var(--muted);padding:6px 12px;border-bottom:1px solid var(--border);">封面預覽</div>
+          ${c.imageData ? `<div class="cover-img-wrap"><img src="${c.imageData}" alt="封面圖片" style="${imgStyle}" /></div>` : ""}
+          ${c.blocks.length ? `
+            <div class="cover-blocks">
+              ${c.blocks.map(b => `
+                <div style="font-size:${b.size || 15}px;font-weight:${b.bold ? "700" : "400"};">${escapeHtml(b.text)}</div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function handleCoverImage(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.cover.imageData = e.target.result;
+        saveState();
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addCoverBlock() {
+      state.cover.blocks.push({
+        id: "b_" + Date.now(),
+        label: "自訂方塊",
+        text: "新文字方塊",
+        size: 14,
+        bold: false
+      });
+      saveState();
+      render();
+    }
+
+    function renderSettings() {
+      const s = state.settings;
+      return `
+        <div class="topbar">
+          <div>
+            <h1 class="topbar-title">個人化設定與備份</h1>
+            <div class="topbar-sub">調整字體、顏色、紙張底紋與 JSON 資料備份</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>紙張模板與色彩</span></div>
+          <div class="row" style="margin-bottom:8px;">
+            <label style="font-size:12px;">底紋樣式：</label>
+            <select style="width:auto;" onchange="state.settings.pattern=this.value; saveState(); applyAppearance(); render();">
+              <option value="dot" ${s.pattern === "dot" ? "selected" : ""}>點陣（Dot）</option>
+              <option value="ruled" ${s.pattern === "ruled" ? "selected" : ""}>橫條（Ruled）</option>
+              <option value="grid" ${s.pattern === "grid" ? "selected" : ""}>方格（Grid）</option>
+              <option value="paper" ${s.pattern === "paper" ? "selected" : ""}>紙紋（Paper）</option>
+              <option value="blank" ${s.pattern === "blank" ? "selected" : ""}>空白（Blank）</option>
+            </select>
+            <label style="font-size:12px;">配色：</label>
+            <select style="width:auto;" onchange="state.settings.theme=this.value; saveState(); applyAppearance(); render();">
+              <option value="warm" ${s.theme === "warm" ? "selected" : ""}>暖米紙</option>
+              <option value="clean" ${s.theme === "clean" ? "selected" : ""}>純白極簡</option>
+              <option value="sage" ${s.theme === "sage" ? "selected" : ""}>鼠尾草綠</option>
+              <option value="night" ${s.theme === "night" ? "selected" : ""}>深夜護眼</option>
+            </select>
+          </div>
+          <div class="row">
+            <label style="font-size:12px;">點陣／方格間距：${s.patternSize || 20}px</label>
+            <input type="range" min="14" max="32" value="${s.patternSize || 20}" style="flex:1;"
+              oninput="state.settings.patternSize=Number(this.value); saveState(); applyAppearance(); render();" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>字體與導入字體</span></div>
+          <div class="row" style="margin-bottom:8px;">
+            <label style="font-size:12px;">內建字體：</label>
+            <select style="width:auto;" onchange="state.settings.fontPreset=this.value; saveState(); applyAppearance(); render();">
+              <option value="sans" ${s.fontPreset === "sans" ? "selected" : ""}>思源黑體 / 系統黑體</option>
+              <option value="serif" ${s.fontPreset === "serif" ? "selected" : ""}>思源宋體 / 明體</option>
+              <option value="rounded" ${s.fontPreset === "rounded" ? "selected" : ""}>圓體／教科書感</option>
+              <option value="custom" ${s.fontPreset === "custom" ? "selected" : ""}>已導入自訂字體</option>
+            </select>
+          </div>
+          <div style="margin-bottom:8px;">
+            <label style="display:block;font-size:12px;margin-bottom:4px;">導入本機字體檔（.ttf / .otf / .woff2）</label>
+            <input type="file" accept=".ttf,.otf,.woff,.woff2" onchange="handleFontFile(event)" style="font-size:12px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;margin-bottom:4px;">或貼上 Google Fonts CSS 連結</label>
+            <div class="row">
+              <input type="text" id="gfUrlInput" value="${escapeAttr(s.googleFontUrl || "")}" placeholder="https://fonts.googleapis.com/css2?family=..." style="flex:1;min-width:160px;" />
+              <button type="button" class="btn btn-sm" onclick="applyGoogleFont()">套用</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>習慣清單設定</span></div>
+          <div class="row">
+            <input type="text" id="newHabitInput" placeholder="新增追蹤習慣（如：伸展 5 分鐘）" style="flex:1;min-width:140px;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="addHabit()">新增</button>
+          </div>
+          <div class="habit-grid" style="margin-top:8px;">
+            ${state.habits.map((h, i) => `
+              <span class="habit-chip">${escapeHtml(h)} <b onclick="state.habits.splice(${i},1); saveState(); render();">×</b></span>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>備份與還原（JSON）</span></div>
+          <div class="row">
+            <button type="button" class="btn btn-sm btn-primary" onclick="exportJson()">匯出備份檔</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              匯入備份檔
+              <input type="file" accept=".json" style="display:none;" onchange="importJson(event)" />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleFontFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.settings.customFontCss = `@font-face { font-family: "UserCustomFont"; src: url("${e.target.result}"); font-display: swap; }`;
+        state.settings.fontPreset = "custom";
+        saveState();
+        applyAppearance();
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyGoogleFont() {
+      const url = (document.getElementById("gfUrlInput").value || "").trim();
+      state.settings.googleFontUrl = url;
+      saveState();
+      applyAppearance();
+      render();
+    }
+
+    function addHabit() {
+      const input = document.getElementById("newHabitInput");
+      const val = (input.value || "").trim();
+      if (!val) return;
+      if (!state.habits.includes(val)) state.habits.push(val);
+      input.value = "";
+      saveState();
+      render();
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `bujo-backup-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = { ...getDefaultState(), ...parsed };
+          saveState();
+          applyAppearance();
+          render();
+          alert("已成功匯入備份資料。");
+        } catch (err) {
+          alert("JSON 格式無效，無法匯入。");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function render() {
+      applyAppearance();
+      const app = document.getElementById("app");
+      const tab = state.activeTab || "daily";
+
+      if (tab === "daily") app.innerHTML = renderDaily();
+      else if (tab === "mental") app.innerHTML = renderMentalInventory();
+      else if (tab === "collections") app.innerHTML = renderCollections();
+      else if (tab === "pdf") app.innerHTML = renderPdfCover();
+      else if (tab === "settings") app.innerHTML = renderSettings();
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+
+      const showDock = tab === "daily" || tab === "mental";
+      document.getElementById("quickDock").style.display = showDock ? "block" : "none";
+      if (showDock) {
+        renderSymbolBar();
+        const qInput = document.getElementById("quickInput");
+        qInput.placeholder = tab === "mental"
+          ? "快速加入心理盤點（正在做）..."
+          : `在 ${state.selectedDate || getTodayStr()} 快速記下...`;
+      }
+    }
+
+    document.getElementById("quickAddBtn").addEventListener("click", addQuickEntry);
+    document.getElementById("quickInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addQuickEntry();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
