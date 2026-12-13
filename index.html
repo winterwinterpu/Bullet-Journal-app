@@ -1207,7 +1207,7 @@
             <button type="button" class="sb-item ${isAct("mental", "want")}" onclick="navigateTo('mental', 'want')"><span>• 想要做</span></button>
           </div>
 
-          <div class="sb-section-label">子彈筆記本（資料夾）</div>
+          <div class="sb-section-label">子彈筆記本（全覽）</div>
           ${notebooksHtml}
 
           <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
@@ -1218,7 +1218,7 @@
 
         <div class="sidebar-bottom">
           <button type="button" class="sb-icon-btn" onclick="navigateTo('settings')">
-            <span style="font-size:16px;">⚙</span>
+            <span style="font-size:16px;"> ⚙︎ </span>
             <span>設定</span>
           </button>
           <button type="button" class="sb-icon-btn" onclick="navigateTo('pdf')">
@@ -1226,7 +1226,7 @@
             <span>輸出 PDF</span>
           </button>
           <button type="button" class="sb-icon-btn" onclick="toggleSidebar(false); document.getElementById('ownerNameInput').value=state.ownerName||''; openModal('accountModal');">
-            <span style="font-size:16px;">☺</span>
+            <span style="font-size:16px;"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-user preview-icon"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg> </span>
             <span>登入/備份</span>
           </button>
         </div>
@@ -2050,7 +2050,7 @@
         </div>
         <div class="module-box" style="flex:1;font-size:14px;line-height:1.75;">
           <p><strong>1. 為什麼做這個 App？</strong><br>
-          紙本子彈筆記最迷人的地方在於「空白與自由」，但拿出本子坐下來書寫往往有啟動門檻；而市面上的數位工具（如 Notion）又過於複雜，容易在設定版面上耗盡心力。這個網頁版子彈筆記旨在成為「像備忘錄一樣點開就能寫」的無干擾空間，取代無意識滑社群軟體的習慣。</p>
+          紙本子彈筆記最迷人的地方在於「空白與自由」，但拿出本子坐下來書寫往往有啟動門檻；而市面上的數位工具又過於複雜，容易在設定版面上耗盡心力。這個網頁版子彈筆記旨在成為「像備忘錄一樣點開就能寫」的無干擾空間，取代無意識滑社群軟體的習慣。</p>
           <p><strong>2. 原作《子彈思考整理術》核心心法</strong><br>
           由 Ryder Carroll 提出，核心不在於華麗排版，而在於透過<strong>「快速記錄（Rapid Logging）」</strong>與定期<strong>「心理盤點與移轉（Migration）」</strong>，過濾掉不重要且非做不可的雜訊，把有限的時間與精力留給真正有意義的行動。</p>
           <p><strong>3. 一頁一頁的紙張儀式感</strong><br>
