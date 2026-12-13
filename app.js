@@ -1,5 +1,4 @@
-app.js
-    const STORAGE_KEY = "bujo_ebook_v2_data";
+const STORAGE_KEY = "bujo_ebook_v2_data";
 
     function getTodayStr() {
       const d = new Date();
