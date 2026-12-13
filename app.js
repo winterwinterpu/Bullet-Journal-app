@@ -1,4 +1,4 @@
-  <script>
+app.js
     const STORAGE_KEY = "bujo_ebook_v2_data";
 
     function getTodayStr() {
@@ -2374,4 +2374,3 @@
     window.addEventListener("resize", () => initDrawCanvas());
 
     render();
-  </script>
