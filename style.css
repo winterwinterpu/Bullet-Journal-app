@@ -666,7 +666,8 @@
     }
 
     .composer-row {
-      display: flex;
+        display: flex;
+        flex-wrap: nowrap
       gap: 6px;
       align-items: center;
     }
