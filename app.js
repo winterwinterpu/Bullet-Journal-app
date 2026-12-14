@@ -1973,166 +1973,217 @@ const STORAGE_KEY = "bujo_ebook_v2_data";
       const p = state.pdfOptions;
       const c = state.cover;
       const patClass = `pattern-${state.settings.pattern || "dot"}`;
-      const pages = [];
-      let pageNum = 1;
-
-      const indexEntries = [];
+      const root = document.getElementById("printExportRoot");
+      const sections = [];
+      const indexMeta = [];
 
       if (p.includeCover) {
         const imgStyle = c.imageFit === "contain"
-          ? `object-fit:contain;max-height:${Math.max(140, Math.round(520 * (c.imageHeightPct / 100)))}px;object-position:${c.imagePosition};`
-          : `object-fit:cover;height:${Math.max(140, Math.round(520 * (c.imageHeightPct / 100)))}px;object-position:${c.imagePosition};`;
+          ? `object-fit:contain;max-height:${Math.max(140, Math.round(480 * (c.imageHeightPct / 100)))}px;object-position:${c.imagePosition};`
+          : `object-fit:cover;height:${Math.max(140, Math.round(480 * (c.imageHeightPct / 100)))}px;object-position:${c.imagePosition};`;
 
-        pages.push(`
-          <div class="print-page print-cover-page">
-            ${c.imageData ? `<div class="cover-img-wrap"><img src="${c.imageData}" alt="封面" style="${imgStyle}" /></div>` : ""}
-            ${c.blocks.length ? `
-              <div class="cover-blocks" style="padding:24px;">
-                ${c.blocks.map(b => `<div style="font-size:${(b.size || 15) + 2}px;font-weight:${b.bold ? "700" : "400"};">${escapeHtml(b.text)}</div>`).join("")}
-              </div>
-            ` : ""}
-          </div>
-        `);
-        pageNum++;
+        sections.push({
+          key: "cover",
+          html: `
+            <div class="print-section print-cover-section" data-sec="cover">
+              ${c.imageData ? `<div class="cover-img-wrap"><img src="${c.imageData}" alt="封面" style="${imgStyle}" /></div>` : ""}
+              ${c.blocks.length ? `
+                <div class="cover-blocks" style="padding:20px;">
+                  ${c.blocks.map(b => `<div style="font-size:${(b.size || 15) + 2}px;font-weight:${b.bold ? "700" : "400"};">${escapeHtml(b.text)}</div>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+          `
+        });
       }
 
-      const indexPagePlaceholderIndex = p.includeIndex ? pages.length : -1;
-      const indexPageNumber = p.includeIndex ? pageNum++ : 0;
-      if (p.includeIndex) pages.push("__INDEX_PLACEHOLDER__");
+      const indexPos = p.includeIndex ? sections.length : -1;
+      if (p.includeIndex) {
+        sections.push({ key: "index", html: `<div id="printIndexMount"></div>` });
+      }
 
       if (p.includeFuture) {
-        indexEntries.push({ title: "未來誌 Future Log", page: pageNum });
-        pages.push(`
-          <div class="print-page ${patClass}">
-            <div class="print-section-header"><span>未來誌 Future Log</span><span>${escapeHtml(nb.name)}</span></div>
-            <div class="print-sub-block">
-              ${(nb.futureItems || []).length ? nb.futureItems.map(f => `
-                <div class="print-item">
-                  <span class="sym-badge">${escapeHtml(f.sym)}</span>
-                  <span class="${renderEntryTextClass(f)}"><strong>[${escapeHtml(f.month)}]</strong> ${f.date ? `(${escapeHtml(f.date)}) ` : ""}${escapeHtml(f.text)}</span>
-                </div>
-              `).join("") : `<div style="color:var(--muted);font-size:13px;">尚無未來誌項目</div>`}
+        indexMeta.push({ key: "future", title: "未來誌 Future Log" });
+        sections.push({
+          key: "future",
+          html: `
+            <div class="print-section ${patClass}" data-sec="future">
+              <div class="print-section-header"><span>未來誌 Future Log</span><span>${escapeHtml(nb.name)}</span></div>
+              <div class="print-sub-block">
+                ${(nb.futureItems || []).length ? nb.futureItems.map(f => `
+                  <div class="print-item">
+                    <span class="sym-badge">${escapeHtml(f.sym)}</span>
+                    <span class="${renderEntryTextClass(f)}"><strong>[${escapeHtml(f.month)}]</strong> ${f.date ? `(${escapeHtml(f.date)}) ` : ""}${escapeHtml(f.text)}</span>
+                  </div>
+                `).join("") : `<div style="color:var(--muted);font-size:13px;">尚無未來誌項目</div>`}
+              </div>
+              <div class="print-footer" data-page-for="future"></div>
             </div>
-            <div class="print-footer">第 ${pageNum} 頁</div>
-          </div>
-        `);
-        pageNum++;
+          `
+        });
       }
 
       if (p.includeMonthly) {
-        indexEntries.push({ title: "月誌 Monthly Log", page: pageNum });
+        indexMeta.push({ key: "monthly", title: "月誌 Monthly Log" });
         const months = Object.keys(nb.monthlyItems || {}).sort();
-        pages.push(`
-          <div class="print-page ${patClass}">
-            <div class="print-section-header"><span>月誌 Monthly Log</span><span>${escapeHtml(nb.name)}</span></div>
-            ${months.length ? months.map(m => `
-              <div class="print-sub-block">
-                <div style="font-weight:700;color:var(--accent);margin-bottom:5px;">${escapeHtml(m)}</div>
-                ${(nb.monthlyItems[m] || []).map(it => `
-                  <div class="print-item">
-                    <span class="sym-badge">${it.day ? it.day + "日" : escapeHtml(it.sym)}</span>
-                    <span class="${renderEntryTextClass(it)}">${escapeHtml(it.text)}</span>
-                  </div>
-                `).join("")}
-              </div>
-            `).join("") : `<div style="color:var(--muted);font-size:13px;">尚無月誌項目</div>`}
-            <div class="print-footer">第 ${pageNum} 頁</div>
-          </div>
-        `);
-        pageNum++;
-      }
-
-      if (p.includeCustomPages) {
-        (nb.customPages || []).forEach(cp => {
-          indexEntries.push({ title: cp.title, page: pageNum });
-          pages.push(`
-            <div class="print-page ${patClass}">
-              <div class="print-section-header"><span>${escapeHtml(cp.title)}</span><span>${escapeHtml(nb.name)}</span></div>
-              ${cp.goalStatement ? `<div class="print-sub-block"><strong>目標宣言：</strong>${escapeHtml(cp.goalStatement)}</div>` : ""}
-              ${(cp.items || []).length ? `
+        sections.push({
+          key: "monthly",
+          html: `
+            <div class="print-section ${patClass}" data-sec="monthly">
+              <div class="print-section-header"><span>月誌 Monthly Log</span><span>${escapeHtml(nb.name)}</span></div>
+              ${months.length ? months.map(m => `
                 <div class="print-sub-block">
-                  ${cp.items.map(it => `
+                  <div style="font-weight:700;color:var(--accent);margin-bottom:5px;">${escapeHtml(m)}</div>
+                  ${(nb.monthlyItems[m] || []).map(it => `
                     <div class="print-item">
-                      <span class="sym-badge">${escapeHtml(it.sym)}</span>
+                      <span class="sym-badge">${it.day ? it.day + "日" : escapeHtml(it.sym)}</span>
                       <span class="${renderEntryTextClass(it)}">${escapeHtml(it.text)}</span>
                     </div>
                   `).join("")}
                 </div>
-              ` : ""}
-              ${cp.freeText ? `<div class="print-sub-block">${renderMarkdownHtml(cp.freeText)}</div>` : ""}
-              <div class="print-footer">第 ${pageNum} 頁</div>
+              `).join("") : `<div style="color:var(--muted);font-size:13px;">尚無月誌項目</div>`}
+              <div class="print-footer" data-page-for="monthly"></div>
             </div>
-          `);
-          pageNum++;
+          `
+        });
+      }
+
+      if (p.includeCustomPages) {
+        (nb.customPages || []).forEach(cp => {
+          const secKey = `cp_${cp.id}`;
+          indexMeta.push({ key: secKey, title: cp.title });
+          sections.push({
+            key: secKey,
+            html: `
+              <div class="print-section ${patClass}" data-sec="${secKey}">
+                <div class="print-section-header"><span>${escapeHtml(cp.title)}</span><span>${escapeHtml(nb.name)}</span></div>
+                ${cp.goalStatement ? `<div class="print-sub-block"><strong>目標宣言：</strong>${escapeHtml(cp.goalStatement)}</div>` : ""}
+                ${(cp.items || []).length ? `
+                  <div class="print-sub-block">
+                    ${cp.items.map(it => `
+                      <div class="print-item">
+                        <span class="sym-badge">${escapeHtml(it.sym)}</span>
+                        <span class="${renderEntryTextClass(it)}">${escapeHtml(it.text)}</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                ` : ""}
+                ${cp.freeText ? `<div class="print-sub-block">${renderMarkdownHtml(cp.freeText)}</div>` : ""}
+                <div class="print-footer" data-page-for="${secKey}"></div>
+              </div>
+            `
+          });
         });
       }
 
       if (p.includeMental) {
-        indexEntries.push({ title: "心理盤點清單 Mental Inventory", page: pageNum });
+        indexMeta.push({ key: "mental", title: "心理盤點清單 Mental Inventory" });
         const cols = [{ k: "doing", t: "正在做" }, { k: "should", t: "應該做" }, { k: "want", t: "想要做" }];
-        pages.push(`
-          <div class="print-page ${patClass}">
-            <div class="print-section-header"><span>心理盤點清單 Mental Inventory</span></div>
-            ${cols.map(cItem => `
-              <div class="print-sub-block">
-                <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">${cItem.t}</div>
-                ${(state.mentalInventory[cItem.k] || []).map(it => `
-                  <div class="print-item">
-                    <span class="sym-badge">${it.migratedTo ? "＞" : "•"}</span>
-                    <span class="${it.struck ? "text-strike" : ""}">${escapeHtml(it.text)} ${it.migratedTo ? `(→ ${escapeHtml(it.migratedTo)})` : ""}</span>
-                  </div>
-                `).join("")}
-              </div>
-            `).join("")}
-            <div class="print-footer">第 ${pageNum} 頁</div>
-          </div>
-        `);
-        pageNum++;
+        sections.push({
+          key: "mental",
+          html: `
+            <div class="print-section ${patClass}" data-sec="mental">
+              <div class="print-section-header"><span>心理盤點清單 Mental Inventory</span></div>
+              ${cols.map(cItem => `
+                <div class="print-sub-block">
+                  <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">${cItem.t}</div>
+                  ${(state.mentalInventory[cItem.k] || []).map(it => `
+                    <div class="print-item">
+                      <span class="sym-badge">${it.migratedTo ? "＞" : "•"}</span>
+                      <span class="${it.struck ? "text-strike" : ""}">${escapeHtml(it.text)} ${it.migratedTo ? `(→ ${escapeHtml(it.migratedTo)})` : ""}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              `).join("")}
+              <div class="print-footer" data-page-for="mental"></div>
+            </div>
+          `
+        });
       }
 
       if (p.includeDaily) {
         const dKeys = Object.keys(nb.dailyLogs || {}).sort().filter(d => (nb.dailyLogs[d] || []).length > 0);
         if (dKeys.length) {
-          pages.push(`
-            <div class="print-page ${patClass}">
-              <div class="print-section-header"><span>日誌記錄 Daily Log</span><span>共 ${dKeys.length} 天</span></div>
-              ${dKeys.map(d => `
-                <div class="print-sub-block">
-                  <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">${escapeHtml(d)}</div>
-                  ${(nb.dailyLogs[d] || []).map(it => `
-                    <div class="print-item">
-                      <span class="sym-badge">${escapeHtml(it.sym)}</span>
-                      <span class="${renderEntryTextClass(it)}">${escapeHtml(it.text)}</span>
-                    </div>
-                  `).join("")}
-                </div>
-              `).join("")}
-              <div class="print-footer">第 ${pageNum} 頁</div>
-            </div>
-          `);
-          pageNum++;
+          indexMeta.push({ key: "daily", title: "日誌記錄 Daily Log" });
+          sections.push({
+            key: "daily",
+            html: `
+              <div class="print-section ${patClass}" data-sec="daily">
+                <div class="print-section-header"><span>日誌記錄 Daily Log</span><span>共 ${dKeys.length} 天</span></div>
+                ${dKeys.map(d => `
+                  <div class="print-sub-block">
+                    <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">${escapeHtml(d)}</div>
+                    ${(nb.dailyLogs[d] || []).map(it => `
+                      <div class="print-item">
+                        <span class="sym-badge">${escapeHtml(it.sym)}</span>
+                        <span class="${renderEntryTextClass(it)}">${escapeHtml(it.text)}</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                `).join("")}
+                <div class="print-footer" data-page-for="daily"></div>
+              </div>
+            `
+          });
         }
       }
 
-      if (indexPagePlaceholderIndex >= 0) {
-        pages[indexPagePlaceholderIndex] = `
-          <div class="print-page ${patClass}">
+      root.style.display = "block";
+      root.style.position = "absolute";
+      root.style.left = "-9999px";
+      root.style.width = "700px";
+      root.innerHTML = sections.map(s => s.html).join("");
+
+      // 依每個章節高度（約 940px 為一頁基準）估算起始頁碼，避免長頁造成索引頁碼落差
+      const PAGE_PX = 940;
+      let runningPage = 1;
+      const pageByKey = {};
+
+      sections.forEach(s => {
+        if (s.key === "index") {
+          pageByKey.index = runningPage;
+          runningPage += 1;
+          return;
+        }
+        const el = root.querySelector(`[data-sec="${s.key}"]`);
+        pageByKey[s.key] = runningPage;
+        const h = el ? el.getBoundingClientRect().height : PAGE_PX;
+        const spanPages = Math.max(1, Math.ceil(h / PAGE_PX));
+        runningPage += spanPages;
+      });
+
+      if (indexPos >= 0) {
+        const idxPageNum = pageByKey.index || 1;
+        const idxHtml = `
+          <div class="print-section ${patClass}" data-sec="index">
             <div class="print-section-header"><span>索引 Index</span><span>${escapeHtml(nb.name)}</span></div>
-            <div class="print-sub-block" style="flex:1;">
-              ${indexEntries.map(e => `
+            <div class="print-sub-block">
+              ${indexMeta.map(m => `
                 <div class="print-item" style="justify-content:space-between;">
-                  <span>• ${escapeHtml(e.title)}</span>
-                  <strong>P.${e.page}</strong>
+                  <span>• ${escapeHtml(m.title)}</span>
+                  <strong>P.${pageByKey[m.key] || "-"}</strong>
                 </div>
               `).join("")}
             </div>
-            <div class="print-footer">第 ${indexPageNumber} 頁</div>
+            <div class="print-footer">第 ${idxPageNum} 頁</div>
           </div>
         `;
+        sections[indexPos].html = idxHtml;
+        root.innerHTML = sections.map(s => s.html).join("");
       }
 
-      document.getElementById("printExportRoot").innerHTML = pages.join("");
-      setTimeout(() => window.print(), 80);
+      Object.keys(pageByKey).forEach(k => {
+        const footer = root.querySelector(`[data-page-for="${k}"]`);
+        if (footer) footer.textContent = `起自第 ${pageByKey[k]} 頁`;
+      });
+
+      // 還原為純 @media print 控制的隱藏狀態
+      root.style.position = "";
+      root.style.left = "";
+      root.style.width = "";
+      root.style.display = "";
+
+      setTimeout(() => window.print(), 100);
     }
 
     /* 設定頁面 */
