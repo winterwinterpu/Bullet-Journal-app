@@ -775,6 +775,7 @@
         background: var(--paper) !important;
         margin: 0 !important;
         padding: 0 !important;
+        overflow: visible !important;
       }
 
       .app-header, .workspace, .quick-dock, .sidebar-backdrop, .sidebar-drawer, .modal-backdrop, .no-print {
@@ -783,30 +784,27 @@
 
       #printExportRoot {
         display: block !important;
+        width: 100% !important;
       }
 
-      .print-page {
+      .print-section {
         background-color: var(--paper) !important;
         color: var(--text) !important;
-        padding: 16px;
+        padding: 12px 14px;
         border: 1px solid var(--border);
         border-radius: 6px;
-        margin-bottom: 12px;
-        page-break-after: always;
-        break-after: page;
-        min-height: 255mm;
-        display: flex;
-        flex-direction: column;
+        page-break-before: always;
+        break-before: page;
       }
 
-      .print-page:last-child {
-        page-break-after: auto;
-        break-after: auto;
+      .print-section:first-child {
+        page-break-before: auto;
+        break-before: auto;
       }
 
-      .print-cover-page {
+      .print-cover-section {
         padding: 0;
-        justify-content: center;
+        border: none;
         overflow: hidden;
       }
 
@@ -816,7 +814,7 @@
         color: var(--accent);
         border-bottom: 1.5px solid var(--border);
         padding-bottom: 6px;
-        margin: 0 0 12px;
+        margin: 0 0 10px;
         display: flex;
         justify-content: space-between;
         align-items: baseline;
@@ -838,6 +836,7 @@
         padding: 4px 0;
         border-bottom: 1px dashed var(--border);
         font-size: 13px;
+        break-inside: avoid;
       }
 
       .print-item:last-child {
@@ -845,10 +844,12 @@
       }
 
       .print-footer {
-        margin-top: auto;
-        padding-top: 10px;
+        margin-top: 10px;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
         text-align: right;
         font-size: 11px;
         color: var(--muted);
+        break-inside: avoid;
       }
     }
