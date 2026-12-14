@@ -1735,14 +1735,16 @@ const STORAGE_KEY = "bujo_ebook_v2_data";
 
       host.innerHTML = `
         <div class="draw-toolbar no-print">
-          <button type="button" class="btn btn-sm ${state.drawTool !== "eraser" ? "btn-primary" : ""}"
-            onclick="state.drawTool='pen'; renderDrawToolbar();">✒ 黑筆</button>
-          <button type="button" class="btn btn-sm ${state.drawTool === "eraser" ? "btn-primary" : ""}"
-            onclick="state.drawTool='eraser'; renderDrawToolbar();">⌫ 橡皮擦</button>
-          <button type="button" class="btn btn-sm" ${canUndo ? "" : "disabled"} onclick="undoDrawing()">↶ Undo</button>
-          <button type="button" class="btn btn-sm" ${canRedo ? "" : "disabled"} onclick="redoDrawing()">↷ Redo</button>
-          <button type="button" class="btn btn-sm" onclick="clearCurrentDrawing()">清除</button>
-          <button type="button" class="btn btn-sm btn-primary" onclick="toggleDrawMode()">完成</button>
+          <div class="row" style="gap:4px;">
+            <button type="button" class="btn btn-sm ${state.drawTool !== "eraser" ? "btn-primary" : ""}"
+              onclick="state.drawTool='pen'; renderDrawToolbar();" title="Pen">✒</button>
+            <button type="button" class="btn btn-sm ${state.drawTool === "eraser" ? "btn-primary" : ""}"
+              onclick="state.drawTool='eraser'; renderDrawToolbar();" title="Eraser">⌫</button>
+            <button type="button" class="btn btn-sm" ${canUndo ? "" : "disabled"} onclick="undoDrawing()" title="Undo">↶</button>
+            <button type="button" class="btn btn-sm" ${canRedo ? "" : "disabled"} onclick="redoDrawing()" title="Redo">↷</button>
+            <button type="button" class="btn btn-sm" onclick="clearCurrentDrawing()" title="Clear">🗑</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="toggleDrawMode()">Done</button>
         </div>
       `;
     }
@@ -2371,5 +2373,16 @@ const STORAGE_KEY = "bujo_ebook_v2_data";
     });
 
     window.addEventListener("resize", () => initDrawCanvas());
+        function syncQuickDockWithKeyboard() {
+      const dock = document.getElementById("quickDock");
+      if (!dock || !window.visualViewport) return;
+      const vv = window.visualViewport;
+      const offsetBottom = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+      dock.style.bottom = `${offsetBottom}px`;
+    }
 
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncQuickDockWithKeyboard);
+      window.visualViewport.addEventListener("scroll", syncQuickDockWithKeyboard);
+    }
     render();
